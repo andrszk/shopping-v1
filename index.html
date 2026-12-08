@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Simple shopping list — saved locally in your browser. No account, no backend." />
+  <title>Shopping List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Shopping List</h1>
+      <p id="counter" class="counter" aria-live="polite">0 of 0 bought</p>
+    </header>
+
+    <form id="add-form" class="add-form" autocomplete="off">
+      <label class="visually-hidden" for="item-name">Item name</label>
+      <input
+        id="item-name"
+        type="text"
+        placeholder="Add an item… e.g. Milk"
+        maxlength="100"
+        required
+      />
+      <label class="visually-hidden" for="item-qty">Quantity</label>
+      <input
+        id="item-qty"
+        type="number"
+        min="1"
+        max="99"
+        value="1"
+        inputmode="numeric"
+        aria-label="Quantity"
+      />
+      <button type="submit">Add</button>
+    </form>
+
+    <ul id="list" class="list" aria-label="Shopping items"></ul>
+
+    <div id="empty-state" class="empty-state">
+      <p>List is empty — add something above.</p>
+    </div>
+
+    <footer class="actions">
+      <button id="clear-bought" type="button" class="secondary">Clear bought</button>
+      <button id="clear-all" type="button" class="secondary danger">Clear all</button>
+    </footer>
+
+    <p class="note">Saved locally in your browser. No account, no sync.</p>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
